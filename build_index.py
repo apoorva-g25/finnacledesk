@@ -98,7 +98,47 @@ def split_into_rules(text: str) -> list[dict]:
     Return a list of dicts, in handbook order, each with:
     rule_id, title, text, and full_content = f"{rule_id} {title}\n\n{text}" (the text that is embedded).
     """
-    raise NotImplementedError("Module 2: fill in split_into_rules()")
+    rules = []
+    matches = list(RULE_ID_PATTERN.finditer(text))
+    
+    # Also find all level-2 headings (##) to know where sections end
+    section_headings = [m.start() for m in re.finditer(r'^## ', text, re.MULTILINE)]
+    
+    for i, match in enumerate(matches):
+        rule_id = match.group(1)
+        title = match.group(2)
+        
+        # Text starts right after the heading line
+        text_start = match.end()
+        
+        # Find where this rule's text ends
+        # It ends at the next rule heading, or the next level-2 heading, or EOF
+        text_end = len(text)
+        
+        # Check for next rule heading
+        if i + 1 < len(matches):
+            text_end = min(text_end, matches[i + 1].start())
+        
+        # Check for next level-2 section heading
+        for section_pos in section_headings:
+            if section_pos > text_start:
+                text_end = min(text_end, section_pos)
+                break
+        
+        # Extract and clean the text
+        rule_text = text[text_start:text_end].strip()
+        
+        # Build full content for embedding
+        full_content = f"{rule_id} {title}\n\n{rule_text}"
+        
+        rules.append({
+            "rule_id": rule_id,
+            "title": title,
+            "text": rule_text,
+            "full_content": full_content
+        })
+    
+    return rules
 
 
 @traceable(run_type="llm", name="embed_passages")
