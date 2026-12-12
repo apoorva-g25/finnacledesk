@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1.Module 1: The AI system has the components - chat page, ai model, tools, knowledge (these 3 forming the agent loop), records, mpc, etc. the gemini call function calls the gemini model using my api key and then answers the question asked by the user on the UI.
 2.
 3.
-4.
-5.
+4.Module 1: when the api limits or fails me, what is happening is that the api tries to reach gemini server 3 times with some waiting time in between and if even then it can't access the model then it displays a not available message and tells to try again after some time. also error can occur when too many users are accessing gemini simultaneously and so it is unable to answer, for this switching the internet may work.
+5.Module 1: the data that goes into the model is only the user's input and other metadata,etc. the api keys are kept strictly private.
 6.
-7.
-8.
+7.Module 1: one answer costs some time and calls by the finnacle desk to the gemini. langsmith records every attempt to contact gemini and its result. 
+8.Module 1: i built the gemini call function, so that the chat is answered by gemini in the application. the git tag used was "Module 1:the gemini call". also a retry decorator was built to tell the aplication how many times to reach out to the gemini server. also error handling was done, if gemini response is not as expected (i.e. the required answer) what to do, or if some technical error is there like if gemini unreachable then what to do all these things were taken into consideration.
