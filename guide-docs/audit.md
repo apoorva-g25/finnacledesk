@@ -128,3 +128,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Tests passed:** All 11 Module 4 tests pass, all 43 total tests pass, end-to-end test with RC-14 approved automatically (AUTO-001), check.py 8/8 passed.
 **Key decisions:** Dates compared as datetime.date objects; duplicates detected with a set of (normalized_vendor, date) pairs built once; vendor normalization uses lowercase and collapsed whitespace; decision priority: duplicate refused first (FIN-008), then late claims (FIN-003), then approved if all pass (AUTO-001), otherwise manager_review for anything unclear.
 **Ready for commit:** Waiting for student to verify no keys in staged files and provide commit message.
+
+## Commit, 2026-12-13T15:52:14Z
+**Student said:** "Please commit with the message "Module 4: deciding a claim in code"."
+**Done:** Committed 418360b with 7 files changed, 421 insertions, 1 deletion. Working tree clean.
+**Decision:** Module 4 complete.
