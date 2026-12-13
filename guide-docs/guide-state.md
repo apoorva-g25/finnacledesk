@@ -1,7 +1,7 @@
 # G.U.I.D.E. State
 
-**Current stage:** Code and test run (Build)
+**Current stage:** Finish (Deploy)
 
-**Stages completed:** Start, Requirements, Execution plan, Code generation plan
+**Stages completed:** Start, Requirements, Execution plan, Code generation plan, Code and test run
 
 **Module:** 3b - Guard and Agent
