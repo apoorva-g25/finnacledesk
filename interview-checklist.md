@@ -37,15 +37,28 @@ For each question, write two or three sentences in your own words, with one real
 
 1.Module 1: The AI system has the components - chat page, ai model, tools, knowledge (these 3 forming the agent loop), records, mpc, etc. the gemini call function calls the gemini model using my api key and then answers the question asked by the user on the UI.
 Module 3a:thetool is in the server.py file not in main app. this enables keeping the data access of the tool separate from the chat handler.
+Module 3b: AI decides what tools to call, then the tools run and then AI gets the result and decides again. there are 3 components - model_step, tool_step, route_after_model. the guard is another component and it blocks before the AI call. 
+
 2.Module 2: we know the ai's answer is right because of the citations. the ai cites due to which rule from the finance-policy the answer is given. also code is written to ensure that duplicate rule ids if any are handled.and also if a rule dosen't exist, the ai mentions so rather than making up a rule because this provision is made in the code.  
+
 3.Module 3a:the agent cannot see another employee's claims because the pydantic input model does not have input field, the model dosen't have access to the employee id. the csv is filtered to match asker_id before returning anything.
+Module 3b: the agent cannot know/ask about another employee's claims.the agent cannot loop more than 4 ai calls. after 4th call it returns end.
+
 4.Module 1: when the api limits or fails me, what is happening is that the api tries to reach gemini server 3 times with some waiting time in between and if even then it can't access the model then it displays a not available message and tells to try again after some time. also error can occur when too many users are accessing gemini simultaneously and so it is unable to answer, for this switching the internet may work.
+
 5.Module 1: the data that goes into the model is only the user's input and other metadata,etc. the api keys are kept strictly private.
 Module 3a: only the docstring and the empty input schema goes into the model. the model does not have access to the csv, the claims data or the asker, only the JSON output after the tool runs is accessible.
+
 6.Module 2: the system relies on Top k-similarity algorithm where the ai finds and displays the matching top k rules and the answer according to them. the main part used is the rag method.
+Module 3b: LangGraph's reducer is the key which appends to lists. 
+
 7.Module 1: one answer costs some time and calls by the finnacle desk to the gemini. langsmith records every attempt to contact gemini and its result. 
 Module 2: one answer costs tokens and time. the output is 8 times costlier than the input. 
 Module 3a:this tool does not cost anything as it is just reading the local csv file.
+Module 3b: an answer costs minimum 2 ai calls. because of the 4 call limit, one message costs max 4x the input.
+
 8.Module 1: i built the gemini call function, so that the chat is answered by gemini in the application. the git tag used was "Module 1:the gemini call". also a retry decorator was built to tell the aplication how many times to reach out to the gemini server. also error handling was done, if gemini response is not as expected (i.e. the required answer) what to do, or if some technical error is there like if gemini unreachable then what to do all these things were taken into consideration.
 Module 2: i built the rag pipeline for retrieving the answers relevant to the data/rules provided in the finance-policy. the rules are first chunked and then converted into vectors. the question is converted to vector and then the rule matching is performed. then the top k similar rules found are used to give the answer.
 Module 3a: i built a tool get_my_expense_claims that will return an employee's expense claims as JSON, newest first, with zero inputs. 7 functional requirements were drafted with 3 guardrails. 
+Module 3b: i built guard.py and agent.py. the requirement, execution and code generation plans were made, reviewed and approved and then implemented and then tested.
+
