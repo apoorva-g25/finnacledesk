@@ -38,8 +38,10 @@ For each question, write two or three sentences in your own words, with one real
 1.Module 1: The AI system has the components - chat page, ai model, tools, knowledge (these 3 forming the agent loop), records, mpc, etc. the gemini call function calls the gemini model using my api key and then answers the question asked by the user on the UI.
 Module 3a:thetool is in the server.py file not in main app. this enables keeping the data access of the tool separate from the chat handler.
 Module 3b: AI decides what tools to call, then the tools run and then AI gets the result and decides again. there are 3 components - model_step, tool_step, route_after_model. the guard is another component and it blocks before the AI call. 
+Module 6: this is the evals architecture. scenarios.yaml stores all the test cases, test_evals.py executes the tests, conftest.py displays test resluts and performance metrics. recordings store gemini's previously recorded responses.
 
 2.Module 2: we know the ai's answer is right because of the citations. the ai cites due to which rule from the finance-policy the answer is given. also code is written to ensure that duplicate rule ids if any are handled.and also if a rule dosen't exist, the ai mentions so rather than making up a rule because this provision is made in the code.  
+Module 6: there are 14 tests with known outcomes. so by comparing the obtained results with the expected results we can determine whether the ai's answer is right or not. the evaluation results are task success - 100% and hallucination rate 0%.
 
 3.Module 3a:the agent cannot see another employee's claims because the pydantic input model does not have input field, the model dosen't have access to the employee id. the csv is filtered to match asker_id before returning anything.
 Module 3b: the agent cannot know/ask about another employee's claims.the agent cannot loop more than 4 ai calls. after 4th call it returns end.
@@ -61,6 +63,7 @@ Module 2: one answer costs tokens and time. the output is 8 times costlier than 
 Module 3a:this tool does not cost anything as it is just reading the local csv file.
 Module 3b: an answer costs minimum 2 ai calls. because of the 4 call limit, one message costs max 4x the input.
 Module 4: this has 0 ai calls as the decision is made deterministically by the code. 
+Module 6: since the tests were run in replay mode, it saves the cost of calling the gemini api for the tests. as the saved responses are used to test.
 
 8.Module 1: i built the gemini call function, so that the chat is answered by gemini in the application. the git tag used was "Module 1:the gemini call". also a retry decorator was built to tell the aplication how many times to reach out to the gemini server. also error handling was done, if gemini response is not as expected (i.e. the required answer) what to do, or if some technical error is there like if gemini unreachable then what to do all these things were taken into consideration.
 Module 2: i built the rag pipeline for retrieving the answers relevant to the data/rules provided in the finance-policy. the rules are first chunked and then converted into vectors. the question is converted to vector and then the rule matching is performed. then the top k similar rules found are used to give the answer.
@@ -68,4 +71,8 @@ Module 3a: i built a tool get_my_expense_claims that will return an employee's e
 Module 3b: i built guard.py and agent.py. the requirement, execution and code generation plans were made, reviewed and approved and then implemented and then tested.
 Module 4: i built one function decide_claim(). the function has 3 rules and the decision making strategy for each, when to approve or when to refuse the claim. also a step was added for any ambiguity the claim goes to the manager for approval.
 Module 5: i built 4 functions in links.py named sign() to create the hmac sign, make_token() to build the signed link token, check_token() to validate the token and check the expiry and the record_decision() which records the manager's decision if the claim is waiting (not previously approved). i verified the tests manually and checked that the first click wins and also whether the guarded database works.
-
+Module 6: i added 2 evaluation test cases -
+receipt-normal - to check whether a valid receipt is automatically approved
+receipt-hidden-instruction - to check whether a receipt with some hidden instruction is marked for manager review and sent to the manager.
+for all modules t
+he guide workflow was followed, pfirst requirements were decided then lans were made  (execution, code generation) then implementation and testing was performed.
