@@ -44,6 +44,7 @@ Module 3b: AI decides what tools to call, then the tools run and then AI gets th
 3.Module 3a:the agent cannot see another employee's claims because the pydantic input model does not have input field, the model dosen't have access to the employee id. the csv is filtered to match asker_id before returning anything.
 Module 3b: the agent cannot know/ask about another employee's claims.the agent cannot loop more than 4 ai calls. after 4th call it returns end.
 Module 4: the agent is not permitted to approve or refuse a claim. the decide_claim() function makes the decision, this is purely deterministic that is no ai call involved.
+Module 5: the agent cannot approve a claim by guessing or altering the link as the link has an hmac-sha256 sign made with a secret key that is not known to anybody else other than the desk. on changing even one letter in the link, the link is refused as the sign is now not valid.
 
 4.Module 1: when the api limits or fails me, what is happening is that the api tries to reach gemini server 3 times with some waiting time in between and if even then it can't access the model then it displays a not available message and tells to try again after some time. also error can occur when too many users are accessing gemini simultaneously and so it is unable to answer, for this switching the internet may work.
 
@@ -53,6 +54,7 @@ Module 3a: only the docstring and the empty input schema goes into the model. th
 6.Module 2: the system relies on Top k-similarity algorithm where the ai finds and displays the matching top k rules and the answer according to them. the main part used is the rag method.
 Module 3b: LangGraph's reducer is the key which appends to lists. 
 Module 4: Set is used to remove duplicates. vendor names are normalised in lower case and with spaces trimmed before adding to the set. 
+Module 5: hmac-sha256 is the algorithm used. this ensures that the link is valid and has noot been altered. the sign is computed on the claim id, decision and the expiry using the secret key. as a result links cannot be forged. a guarded database update ensures that 2 simultaneous clicks do not succeed as the first one changes the status making the second click do nothing.
 
 7.Module 1: one answer costs some time and calls by the finnacle desk to the gemini. langsmith records every attempt to contact gemini and its result. 
 Module 2: one answer costs tokens and time. the output is 8 times costlier than the input. 
@@ -65,4 +67,5 @@ Module 2: i built the rag pipeline for retrieving the answers relevant to the da
 Module 3a: i built a tool get_my_expense_claims that will return an employee's expense claims as JSON, newest first, with zero inputs. 7 functional requirements were drafted with 3 guardrails. 
 Module 3b: i built guard.py and agent.py. the requirement, execution and code generation plans were made, reviewed and approved and then implemented and then tested.
 Module 4: i built one function decide_claim(). the function has 3 rules and the decision making strategy for each, when to approve or when to refuse the claim. also a step was added for any ambiguity the claim goes to the manager for approval.
+Module 5: i built 4 functions in links.py named sign() to create the hmac sign, make_token() to build the signed link token, check_token() to validate the token and check the expiry and the record_decision() which records the manager's decision if the claim is waiting (not previously approved). i verified the tests manually and checked that the first click wins and also whether the guarded database works.
 
