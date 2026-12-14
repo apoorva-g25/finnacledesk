@@ -254,6 +254,11 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Done:** Student completed manual checks
 **Decision:** Writing Finish entry and preparing for commit
 
+## Finish, 2026-12-14T10:46:39Z
+**Student said:** "Please commit with the message "Module 5: the manager decides""
+**Done:** Committed with message "Module 5: the manager decides" (5bb5be9); working directory clean
+**Decision:** Module 5 complete
+
 ---
 
 ## Module 5 Complete
